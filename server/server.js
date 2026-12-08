@@ -3,10 +3,11 @@ const express = require("express");
 const path = require("path");
 const bikes = require("./bikes");
 const { calcPrice, validateRental } = require("./rules");
+const { loadRentals, saveRentals } = require("./storage");
 
 const server = express();
 server.use(express.json());
-const rentals = [];
+
 
 server.get("/", (request, response) => {
   response.sendFile(path.join(__dirname, "public", "index.html"));
@@ -26,10 +27,11 @@ server.get("/bikes/:id", (request, response) => {
   response.status(200).json(bike);
 });
 server.get("/rentals", (request, response) => {
-  response.status(200).json(rentals);
+  response.status(200).json(loadRentals());
 });
 
 server.post("/rentals", (request, response) => {
+  const rentals = loadRentals();
   const body = request.body;
   const error = validateRental(body, rentals);
   if (error) {
@@ -48,6 +50,7 @@ server.post("/rentals", (request, response) => {
     totalPrice: calcPrice(bike, body.hourCount, body.isWeekend, body.needsHelmet),
   };
   rentals.push(rental);
+  saveRentals(rentals);
   response.status(201).json(rental);
 });
 
