@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Педаль</title>
+  <style>
+    body { font-family: sans-serif; max-width: 700px; margin: 40px auto; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #ccc; padding: 8px; text-align: left; }
+  </style>
+</head>
+<body>
+  <h1>Педаль</h1>
+  <p>Сервис проката велосипедов: хранит заявки, проверяет данные и считает стоимость.</p>
+  <table>
+    <tr><th>Метод</th><th>Адрес</th><th>Что делает</th></tr>
+    <tr><td>GET</td><td>/</td><td>Главная страница</td></tr>
+    <tr><td>GET</td><td>/bikes</td><td>Список велосипедов, фильтр ?type=mountain</td></tr>
+    <tr><td>GET</td><td>/bikes/:id</td><td>Один велосипед</td></tr>
+    <tr><td>POST</td><td>/rentals</td><td>Создать заявку</td></tr>
+    <tr><td>GET</td><td>/rentals</td><td>Все заявки</td></tr>
+  </table>
+</body>
+</html>
