@@ -7,6 +7,10 @@ const { loadRentals, saveRentals } = require("./storage");
 
 const server = express();
 server.use(express.json());
+server.use((request, response, next) => {
+  console.log(request.method, request.url);
+  next();
+});
 
 
 server.get("/", (request, response) => {
@@ -52,6 +56,15 @@ server.post("/rentals", (request, response) => {
   rentals.push(rental);
   saveRentals(rentals);
   response.status(201).json(rental);
+});
+
+server.use((request, response) => {
+  response.status(404).json({ message: "Маршрут не найден" });
+});
+
+server.use((error, request, response, next) => {
+  console.error(error);
+  response.status(500).json({ message: "Ошибка сервера" });
 });
 
 server.listen(process.env.PORT, () => {
