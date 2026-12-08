@@ -1,0 +1,46 @@
+@host = http://localhost:3000
+
+###
+POST {{host}}/rentals
+Content-Type: application/json
+
+{ "customerName": "Ольга", "bikeId": 1, "hourCount": 3, "isWeekend": false, "needsHelmet": false }
+
+###
+POST {{host}}/rentals
+Content-Type: application/json
+
+{ "customerName": "Ольга", "bikeId": 1, "hourCount": 3, "isWeekend": false, "needsHelmet": false }
+
+###
+POST {{host}}/rentals
+Content-Type: application/json
+
+{ "customerName": "Денис", "bikeId": 3, "hourCount": 5, "isWeekend": true, "needsHelmet": true }
+
+###
+POST {{host}}/rentals
+Content-Type: application/json
+
+{ "customerName": "", "bikeId": 4, "hourCount": 2, "isWeekend": false, "needsHelmet": false }
+
+###
+POST {{host}}/rentals
+Content-Type: application/json
+
+{ "customerName": "Ольга", "bikeId": 4, "hourCount": "3", "isWeekend": false, "needsHelmet": false }
+
+###
+POST {{host}}/rentals
+Content-Type: application/json
+
+{ "customerName": "Ольга", "bikeId": 99, "hourCount": 3, "isWeekend": false, "needsHelmet": false }
+
+###
+GET {{host}}/bikes?type=mountain
+
+###
+GET {{host}}/rentals
+
+###
+GET {{host}}/unknown
